@@ -28,7 +28,7 @@ body{margin:0;font-family:Microsoft YaHei,sans-serif;}
 <div id="timeBar"><span>🕐</span><input type="range" id="hourSlider" min="0" max="23" value="14"><span id="hourLabel">14:00</span></div>
 <div id="timeDesc">🔥 高峰时段 | 点击圆点或商铺查看详情</div></div>
 <div id="heatToggle"><label><input type="checkbox" id="heatCheck" checked onchange="tgH()"> 🔥 热力图</label></div>
-<div id="legend"><b>CCI舒适度</b><br><span style="color:#27ae60">●</span>≥80推荐 <span style="color:#2980b9">●</span>60-79适合<br><span style="color:#e67e22">●</span>40-59一般 <span style="color:#c0392b">●</span>&lt;40不宜</div>
+<div id="legend"><b>CCI舒适度</b><br><span style="color:#27ae60">●</span>≥80推荐 <span style="color:#2980b9">●</span>60-79适合<br><span style="color:#e67e22">●</span>40-59一般 <span style="color:#c0392b">●</span>&lt;40不宜<details style="font-size:10px;color:#888;margin-top:3px;"><summary style="cursor:pointer;color:#555;">CCI是什么？</summary>综合舒适度(0-100)<br>温度25%+拥挤25%+湿度15%+UV15%+噪音10%+空气10%</details></div>
 <div id="favPanel"><b>⭐ 我的收藏</b><div id="favList"><span style="color:#aaa;font-size:10px;">点弹窗⭐收藏景点</span></div></div>
 
 <script>
@@ -81,7 +81,7 @@ function fly(x,y,n){
 }
 function oI(s){
   var f=isF(s.name),fb=f?'💛已收藏':'⭐收藏',fs=f?'background:#f1c40f;color:#fff;':'background:#ecf0f1;color:#333;';
-  var im=s.img?'<img src="'+s.img+'" style="width:100%;height:80px;object-fit:cover;border-radius:4px;margin:4px 0;" onerror="this.style.display=\'none\'">':'';
+  var im=s.img?'<img src="'+s.img+'" referrerpolicy="no-referrer" style="width:100%;height:80px;object-fit:cover;border-radius:4px;margin:4px 0;" onerror="this.style.display=\'none\'">':'';
   var rc=s.ratio>70?'#c0392b':'#27ae60';
   var re=s.cci>=80?'✅推荐':s.cci>=60?'👍适合':s.cci>=40?'⚠️一般':'🚫不宜';
   var c='<div style="width:260px;font-size:11px;line-height:1.5;font-family:Microsoft YaHei,sans-serif;">'+
